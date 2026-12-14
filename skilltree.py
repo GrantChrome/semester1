@@ -64,6 +64,16 @@ class SkillTree:
         else:
             return self._search(node.right, level_required)
 
+    def max_level(self):
+        """Find the highest unlock level -- the rightmost node."""
+        # TODO: walk .right until you can't anymore
+        pass
+
+    def min_level(self):
+        """Find the lowest unlock level -- the leftmost node."""
+        # TODO: walk .left until you can't anymore
+        pass
+
 
 tree = SkillTree()
 for lvl in [10, 5, 15, 3, 7, 12, 20]:
