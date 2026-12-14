@@ -50,15 +50,24 @@ class SkillTree:
             else:
                 self._insert(node.right, level_required)
 
+    def is_unlocked_at(self, level_required):
+        """Search: see if there is an ability that is unlocked at this level"""
+        return self._search(self.root, level_required)
+
+    def _search(self, node, level_required):
+        if node is None:
+            return False
+        if node.level_required == level_required:
+            return True
+        elif level_required < node.level_required:
+            return self._search(node.left, level_required)
+        else:
+            return self._search(node.right, level_required)
+
 
 tree = SkillTree()
 for lvl in [10, 5, 15, 3, 7, 12, 20]:
     tree.unlock(lvl)
 
-print(tree.root)
-print(tree.root.left)
-print(tree.root.right)
-
-
-[3, 5, 7, 10, 12, 15, 20]
-
+print(tree.is_unlocked_at(7))   # True
+print(tree.is_unlocked_at(8))   # False
